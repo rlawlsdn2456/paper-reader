@@ -1,0 +1,29 @@
+{
+  "name": "paper-reader",
+  "productName": "논문 대조 읽기",
+  "version": "1.0.0",
+  "description": "외국어 논문을 원문과 한국어 번역으로 나란히 읽고, 용어·서지·인용을 정리하는 프로그램",
+  "main": "electron/main.js",
+  "private": true,
+  "license": "MIT",
+  "author": "paper-reader",
+  "scripts": {
+    "start": "electron .",
+    "web": "npx --yes http-server -p 8080 -c-1 .",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "io.github.paper-reader",
+    "publish": null,
+    "artifactName": "paper-reader-${version}-${os}-${arch}.${ext}",
+    "files": ["index.html", "standalone.js", "pdf.min.js", "pdf.worker.min.js", "cmaps.json", "electron/**"],
+    "win": { "target": ["nsis", "portable"] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
+    "mac": { "target": ["dmg"], "category": "public.app-category.education" },
+    "linux": { "target": ["AppImage"], "category": "Education" }
+  }
+}

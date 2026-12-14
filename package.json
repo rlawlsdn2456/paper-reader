@@ -1,7 +1,7 @@
 {
   "name": "paper-reader",
   "productName": "논문 대조 읽기",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "외국어 논문을 원문과 한국어 번역으로 나란히 읽고, 용어·서지·인용을 정리하는 프로그램",
   "main": "electron/main.js",
   "private": true,
@@ -20,10 +20,39 @@
     "appId": "io.github.paper-reader",
     "publish": null,
     "artifactName": "paper-reader-${version}-${os}-${arch}.${ext}",
-    "files": ["index.html", "standalone.js", "pdf.min.js", "pdf.worker.min.js", "cmaps.json", "electron/**"],
-    "win": { "target": ["nsis", "portable"] },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
-    "mac": { "target": ["dmg"], "category": "public.app-category.education" },
-    "linux": { "target": ["AppImage"], "category": "Education" }
+    "files": [
+      "index.html",
+      "standalone.js",
+      "pdf.min.js",
+      "pdf.worker.min.js",
+      "cmaps.json",
+      "electron/**"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "paper-reader-${version}-win-x64-setup.${ext}"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.education"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Education"
+    },
+    "portable": {
+      "artifactName": "paper-reader-${version}-win-x64-portable.${ext}"
+    }
   }
 }

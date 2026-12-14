@@ -35,7 +35,7 @@
 
 **Releases**에서 운영체제에 맞는 파일을 받습니다.
 
-- Windows: `…-win-x64.exe` (설치판 또는 portable)
+- Windows: `…-win-x64-setup.exe` (설치판) 또는 `…-win-x64-portable.exe` (설치 없이 바로 실행)
 - macOS: `…-mac-arm64.dmg` (Apple 칩) / `…-mac-x64.dmg` (Intel)
 - Linux: `…-linux-x86_64.AppImage`
 
